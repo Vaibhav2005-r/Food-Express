@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <link  rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Bitcount+Grid+Single:wght@100..900&family=Happy+Monkey&family=Michroma&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="style.css">
+        <title>Login</title>
+    </head>
+    <body class="login_body">
+        <div class="header">
+            <a class="logo" href="index.html">FoodExpress</a>
+            <p class="location" id="location" onclick="openLocationModal()">Deliver to: <span id="current-location-text">Set Location</span></p>
+            <input class="inputel" placeholder="Search for Restaurent or Dishes.....">
+            <a class="login" id="login-trigger" href="login.html">Login</a>
+            <a id="logout-button" class="login" style="display: none;" href="#" onclick="logoutUser(); return false;">Logout</a>
+            <a href="cart.html" class="cart">Cart (<span id="cart-count">0</span>)</a>
+        </div>
+    </div>
+    <div class="form-container">
+        
+        <form id="createAccountForm" class="form-step">
+            <h2>Create Your Account</h2>
+            
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+            
+            <button type="submit" id="createBtn">Create Account</button>
+            <p id="errorMessage" class="message error"></p>
+
+            <p class="login-link">
+                Already have an account? <a href="login.html">Log In</a>
+            </p>
+        </form>
+        </div>
+    <div class="footer">
+            <footer>
+                <div class="finfo">
+                    <p class="flogo">Food Express</p>
+                    <p>Delivering happiness, one meal at a time.<br> Fast, fresh, and delicious food to your <br>doorstep.</p>
+                </div>
+                <div classs="flinks">
+                    <p class="fheader">Quick Links</p>
+                    <p>About Us</p>
+                    <p>Restaurents</p>
+                    <p>Becaome a Partener</p>
+                    <p>Carrers</p>
+                </div>
+                <div class="fsupport">
+                    <p class="fsheader">Support</p>
+                    <p>Help Center</p>
+                    <p>Terms of Services</p>
+                    <p>Privacy & Policy</p>
+                    <p>Contact Us</p>
+                </div>
+                <div class="fcontact">
+                    <p class="fcheader">Contact</p>
+                    <p>1234567890</p>
+                    <p>support@FoodExpress.com</p>
+                    <p>7 Lok-Kalyan Marg, New Delhi</p>
+                </div>
+            </footer>
+        <script src="index.js"></script>
+    </body>
+</html>

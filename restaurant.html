@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Details</title>
+    <link rel="stylesheet" href="style.css"> <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Bitcount+Grid+Single:wght@100..900&family=Happy+Monkey&family=Michroma&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="restaurant-style.css">
+</head>
+<body>
+    <div class="header">
+        <a class="logo" href="index.html">FoodExpress</a>
+        <p class="location" id="location">Deliver to: <span id="current-location-text">Set Location</span></p> <input class="inputel" placeholder="Search for Restaurent or Dishes.....">
+        <a class="login" id="login-trigger" href="login.html">Login</a>
+        <a id="logout-button" class="login" style="display: none;" href="#" onclick="logoutUser(); return false;">Logout</a>
+        <a href="cart.html" class="cart">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+
+    <div class="restaurant-details-container">
+        <div class="restaurant-hero">
+            <img id="restaurant-image" src="" alt="Restaurant Image">
+            <div class="restaurant-info-overlay">
+                <h1 id="restaurant-name">Restaurant Name Loading...</h1>
+                <p id="restaurant-cuisine">Cuisine Type</p>
+                <div class="details">
+                    <span id="restaurant-rating">Rating</span> | <span id="restaurant-delivery-time">Delivery Time</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-section">
+            <h2>Menu</h2>
+            <div id="menu-items">
+                <p>Loading menu...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+         <footer>
+             <div class="finfo">
+                 <p class="flogo">Food Express</p>
+                 <p>Delivering happiness, one meal at a time.<br> Fast, fresh, and delicious food to your <br>doorstep.</p>
+             </div>
+             <div class="flinks">
+                 <p class="fheader">Quick Links</p>
+                 <p>About Us</p>
+                 <p>Restaurents</p>
+                 <p>Becaome a Partener</p>
+                 <p>Carrers</p>
+             </div>
+             <div class="fsupport">
+                 <p class="fsheader">Support</p>
+                 <p>Help Center</p>
+                 <p>Terms of Services</p>
+                 <p>Privacy & Policy</p>
+                 <p>Contact Us</p>
+             </div>
+             <div class="fcontact">
+                 <p class="fcheader">Contact</p>
+                 <p>1234567890</p>
+                 <p>support@FoodExpress.com</p>
+                 <p>7 Lok-Kalyan Marg, New Delhi</p>
+             </div>
+             </footer>
+    </div>
+
+    <script src="index.js"></script> <script src="restaurant.js"></script> </body>
+</html>

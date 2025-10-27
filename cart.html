@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Bitcount+Grid+Single:wght@100..900&family=Happy+Monkey&family=Michroma&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Cart Styling */
+        .cart-container { max-width: 800px; margin: 2rem auto; padding: 1rem; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 1rem 0; }
+        .cart-item-info h3 { margin: 0 0 0.25rem 0; }
+        .cart-item-info span { color: #666; font-size: 0.9em; }
+        .cart-item-controls { display: flex; align-items: center; }
+        .cart-item-controls button { margin: 0 0.5rem; padding: 0.2rem 0.5rem; cursor: pointer; }
+        .cart-total { text-align: right; margin-top: 1.5rem; font-size: 1.2em; font-weight: bold; }
+        #empty-cart-message { text-align: center; color: #888; }
+        #checkout-button { display: block; width: 100%; max-width: 200px; margin: 1.5rem auto; padding: 0.8rem; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; text-align: center; }
+        #checkout-button:hover { background-color: #218838; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a class="logo" href="index.html">FoodExpress</a>
+        <p class="location" id="location">Deliver to: <span id="current-location-text">Set Location</span></p>
+        <input class="inputel" placeholder="Search for Restaurent or Dishes.....">
+        <a class="login" id="login-trigger" href="login.html">Login</a>
+        <a id="logout-button" class="login" style="display: none;" href="#" onclick="logoutUser(); return false;">Logout</a>
+        <a href="cart.html" class="cart">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+
+    <div class="cart-container">
+        <h1>Your Shopping Cart</h1>
+        <div id="cart-items-list">
+            <p id="empty-cart-message">Your cart is empty.</p>
+        </div>
+        <div class="cart-total">
+            Total: <span id="cart-total-price">$0.00</span>
+        </div>
+        <button id="checkout-button" style="display: none;">Proceed to Checkout</button>
+    </div>
+
+    <div class="footer">
+         <footer>
+                <div class="finfo">
+                    <p class="flogo">Food Express</p>
+                    <p>Delivering happiness, one meal at a time.<br> Fast, fresh, and delicious food to your <br>doorstep.</p>
+                </div>
+                <div class="flinks">
+                    <p class="fheader">Quick Links</p>
+                    <p>About Us</p>
+                    <p>Restaurents</p>
+                    <p>Becaome a Partener</p>
+                    <p>Carrers</p>
+                </div>
+                <div class="fsupport">
+                    <p class="fsheader">Support</p>
+                    <p>Help Center</p>
+                    <p>Terms of Services</p>
+                    <p>Privacy & Policy</p>
+                    <p>Contact Us</p>
+                </div>
+                <div class="fcontact">
+                    <p class="fcheader">Contact</p>
+                    <p>1234567890</p>
+                    <p>support@FoodExpress.com</p>
+                    <p>7 Lok-Kalyan Marg, New Delhi</p>
+                </div>
+            </footer>
+    </div>
+
+    <script src="index.js"></script> <script src="cart.js"></script> </body>
+</html>

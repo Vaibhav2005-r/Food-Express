@@ -1,0 +1,685 @@
+html{
+    font-family: "Quicksand", sans-serif;
+}
+body{
+    margin:0;
+    padding:0;
+}
+.header{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center; /* Added for better vertical alignment */
+    padding-bottom: 2%;
+    background: linear-gradient(to right,lightcyan,lightyellow);
+    min-width:100%;
+    padding-top:2%;
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+
+}
+.logo {
+    font-size: 200%;
+    margin-top: 0; /* Adjusted for align-items */
+    background: linear-gradient(to right, violet, lightblue, violet);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    background-size: 300% 100%;
+    background-position: 100% 0;
+    transition: transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out,
+    background-position 0.5s ease-in-out;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-position: 0% 0;
+}
+.inputel{
+    width:40%;
+    border-radius: 18px;
+    border:1px solid grey;
+    padding: 0.5rem 2%; /* Adjusted padding */
+    max-height: 50px;
+    margin-top: 0; /* Adjusted for align-items */
+    font-family: "Quicksand", sans-serif;
+    font-size:120%;
+    box-sizing: border-box; /* Include padding in width */
+}
+.location{
+    margin-top: 0; /* Adjusted for align-items */
+    font-size:120%;
+    cursor: pointer;
+}
+.modal {
+  display: none; /* Hidden by default */
+  position: fixed;
+  z-index: 2000; /* Higher than the header to appear on top */
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+}
+.modal-content {
+  background-color: #fefefe;
+  margin: 10% auto; /* 10% from the top and centered horizontally */
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+#map-container {
+  height: 300px; /* Define a height for the map */
+  margin: 15px 0;
+  border-radius: 5px;
+}
+.close-button {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+.close-button:hover,
+.close-button:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cart{
+    margin-top: 0; /* Adjusted for align-items */
+    font-size:120%;
+    cursor: pointer;
+}
+
+/* --- UPDATED LOGIN/LOGOUT LINK STYLES --- */
+.login {
+    margin-top: 0; /* Adjusted for align-items */
+    font-size:120%;
+    cursor: pointer;
+    color: black;
+    text-decoration: none;
+
+    /* Overrides to prevent button styling */
+    background: none;
+    border: none;
+    padding: 0;
+    display: inline;
+    vertical-align: baseline;
+    font-weight: normal; /* Ensure it's not bold if buttons are */
+}
+
+/* Specific rule for logout link if needed, inherits from .login */
+#logout-button {
+    /* Add specific overrides here if necessary */
+}
+/* --- END OF UPDATED STYLES --- */
+
+
+#map-container {
+  height: 300px;
+  margin: 15px 0;
+  border-radius: 5px;
+}
+.close-button {
+  color: #aaa;
+  align-self: flex-end;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: -20px -20px 0 0;
+  line-height: 20px;
+}
+.close-button:hover,
+.close-button:focus {
+  color: #333;
+}
+
+.content1{
+    display: flex;
+    justify-content: space-evenly;
+    background:linear-gradient(to right,lightcyan,#f0f8ff,rgb(230, 236, 190),#f0f8ff,lightcyan);
+    width: 100%;
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+
+}
+.info{
+    padding:5%;
+    font-size:200%;
+    padding-top:20%;
+    max-width:500px;
+}
+.info .order{ /* Nested CSS needs parent selector */
+    font-family: "Quicksand", sans-serif;
+    border-radius: 18px;
+    font-size: 110%;
+    background: linear-gradient(orange,pink);
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+    padding: 0.5em 1em; /* Added padding */
+    border: 0.5px solid grey; /* Added border */
+    cursor: pointer; /* Added cursor */
+}
+.info .menu{ /* Nested CSS needs parent selector */
+    font-family: "Quicksand", sans-serif;
+    margin-left: 5%;
+    border-radius: 18px;
+    font-size: 110%;
+    background:linear-gradient(green,yellow);
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+    padding: 0.5em 1em; /* Added padding */
+    border: 0.5px solid grey; /* Added border */
+    cursor: pointer; /* Added cursor */
+}
+.info .info1{ /* Nested CSS needs parent selector */
+    border-radius: 18px;
+    background: linear-gradient(pink,lightblue);
+    padding-left: 2%;
+    padding-top:2%;
+    padding-bottom: 2%;
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+}
+.info span{ /* Nested CSS needs parent selector */
+    background: linear-gradient(violet,lightblue);
+    -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+
+}
+.info button:hover{ /* Nested CSS needs parent selector */
+    background: linear-gradient(45deg,orange,#a366ff,pink,green);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+   -webkit-text-fill-color: transparent;
+}
+
+
+.content1img img{ /* Fixed nested selector */
+    width:600px;
+    border-radius: 18px;
+    margin-top: 5%;
+}
+
+.content2{
+    display:flex;
+    flex-direction: column;
+    font-size: 200%;
+    padding-top:5%
+}
+.Filter{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 0 3%; /* Added padding to match restaurant grid */
+    margin-bottom: 2rem; /* Added margin */
+}
+.Filter button{ /* Fixed nested selector */
+    font-size: 90%;
+    padding: 1%;
+    border-radius: 18px;
+    font-family: "Quicksand", sans-serif;
+    background:linear-gradient(yellow,red);
+    border:0.5px solid grey;
+    min-width: 10%;
+    -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    cursor: pointer; /* Added cursor */
+}
+.Filter button:hover{ /* Fixed nested selector */
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.content21{
+    padding-left:3%;
+    padding-top:3%;
+    margin-bottom: 0; /* Adjusted margin */
+}
+.content22{
+    padding-left:3%;
+    padding-top:0;
+    margin-top:0;
+    font-size: 70%;
+    margin-bottom: 2rem; /* Added margin */
+}
+footer{
+    display:flex;
+    justify-content: space-around;
+    background:linear-gradient(grey,black);
+    color:white;
+    padding: 2rem 0; /* Added padding */
+}
+footer .flogo{ /* Fixed nested selector */
+    background: linear-gradient(violet,lightblue);
+    -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+    font-size:180%;
+    margin-top: 0; /* Added margin reset */
+}
+footer .fheader{ /* Fixed nested selector */
+    font-size: 140%;
+}
+footer .fsheader{ /* Fixed nested selector */
+    font-size: 140%;
+}
+footer .fcheader{ /* Fixed nested selector */
+    font-size: 140%;
+}
+
+
+@keyframes liquid-shimmer {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.login_body{
+    background:linear-gradient(to right,lightcyan,#f0f8ff,rgb(230, 236, 190),#f0f8ff,lightcyan,lightblue,lightpink);
+    width: 100%;
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+    min-height: 100vh; /* Ensure body covers full height */
+    display: flex; /* Added flex */
+    flex-direction: column; /* Added flex */
+}
+
+/* Ensure header and footer don't overlap form */
+.login_body .header { flex-shrink: 0; }
+.login_body .footer { flex-shrink: 0; }
+.login_body .form-container, .login_body .login1 {
+    flex-grow: 1; /* Allow form area to take up space */
+}
+
+.forms{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border:5px solid white;
+    border-radius: 18px;
+    padding: 1% 5% 5% 5%; /* Adjusted padding */
+    width: 50%; /* Changed max-width to width */
+    margin: 5% auto; /* Adjusted margin */
+    background:linear-gradient(yellow,white);
+    font-family: "Quicksand", sans-serif;
+    box-sizing: border-box; /* Include padding/border in width */
+}
+.forms #username{ /* Fixed nested selector */
+    margin: 2% 0; /* Adjusted margin */
+    font-family: "Quicksand", sans-serif;
+    border-radius: 18px;
+    border:1px solid #ddd; /* Changed border */
+    padding: 2%;
+    width: 80%; /* Adjusted width */
+    text-align: center;
+    font-size: 120%;
+    box-sizing: border-box;
+}
+.forms #pass{ /* Fixed nested selector */
+    margin: 2% 0; /* Adjusted margin */
+    font-family: "Quicksand", sans-serif;
+    border-radius: 18px;
+    border: 1px solid #ddd; /* Changed border */
+    padding: 2%;
+    width: 80%; /* Adjusted width */
+    text-align: center;
+    font-size: 120%;
+    box-sizing: border-box;
+}
+.forms #submit_login{ /* Fixed nested selector */
+    font-family: "Quicksand", sans-serif;
+    padding: 2%;
+    border: 1px solid white; /* Typo fixed */
+    border-radius: 18px;
+    font-size: 120%;
+    min-width: 150px;
+    width: auto; /* Allow button to size naturally or set specific width */
+    margin-top: 3%;
+    cursor: pointer;
+    border:0.5px solid grey;
+    background: linear-gradient(orange,pink);
+    background-size: 800% 100%;
+    animation: liquid-shimmer 10s ease-in-out infinite alternate;
+    font-weight: bolder;
+    color: black; /* Ensure text color is visible */
+    -webkit-text-fill-color: unset; /* Reset text fill */
+}
+.forms #submit_login:hover{ /* Fixed nested selector */
+    background: linear-gradient(45deg,orange,#a366ff,pink,green);
+    -webkit-background-clip: text;
+    background-clip:text;
+    color: transparent; /* Changed font to color */
+   -webkit-text-fill-color: transparent;
+}
+.forms .extra_links{ /* Fixed nested selector */
+    display: flex;
+    justify-content: space-between; /* Space out links */
+    width: 80%; /* Match input width */
+    margin-top: 1rem; /* Added margin */
+}
+.forms .forgot_password{ /* Fixed nested selector */
+    margin-right: 0; /* Removed margin */
+    text-align: center;
+    color: grey;
+    text-decoration: none;
+    font-size: 110%;
+    font-weight: bold;
+}
+.forms .forgot_password:hover{ /* Fixed nested selector */
+    background: linear-gradient(violet,lightblue);
+    -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+}
+.forms .create_account{ /* Fixed nested selector */
+    text-align: center;
+    color:grey;
+    text-decoration: none;
+    font-size:110%;
+    font-weight: bold;
+}
+.forms .create_account:hover{ /* Fixed nested selector */
+    background: linear-gradient(violet,lightblue);
+    -webkit-background-clip: text;
+     background-clip: text;
+     color: transparent;
+     -webkit-text-fill-color: transparent;
+}
+.forms h1{ /* Fixed nested selector */
+    font-size: 300%;
+}
+
+/* Combined .form-container rules */
+.form-container {
+    background: linear-gradient(pink,yellow); /* Gradient from first rule */
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 50%; /* Adjusted width */
+    max-width: 500px; /* Added max-width */
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-between; Removed */
+    align-items: center;
+    margin: 5% auto; /* Adjusted margin */
+    box-sizing: border-box;
+}
+
+.form-container h2 {
+    text-align: center;
+    color: #333;
+    margin-top: 0;
+    font-size: 250%; /* From first rule */
+}
+
+.form-step {
+    display: flex;
+    flex-direction: column;
+    width: 100%; /* Ensure form steps take full width */
+}
+.hidden {
+    display: none;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #555;
+    width: 100%; /* Ensure label takes full width */
+}
+
+/* Combined input styles */
+input[type="text"],
+input[type="tel"],
+input[type="password"],
+input[type="email"] {
+    width:100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 15px; /* From first rule */
+    box-sizing: border-box;
+    font-size: 120%; /* From first rule */
+    /* text-align: center; Removed */
+    /* padding-left: 2%; Removed */
+    /* padding-right: 2%; Removed */
+}
+
+
+/* Combined button styles - check for conflicts */
+/* This rule might be too general */
+/* button {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 18px;
+    background-color: #007bff; /* Blue from first rule */
+    /* color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}*/
+
+/* More specific button styles inside forms */
+.form-container button[type="submit"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 18px;
+    background-color: #007bff; /* Default blue */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 1rem; /* Added margin */
+}
+#createBtn {
+     background-color: #28a745; /* Green for create */
+}
+#createBtn:hover {
+     background-color: #218838;
+}
+
+/* General button hover */
+.form-container button[type="submit"]:hover {
+    background-color: #0056b3; /* Darker blue */
+}
+
+
+.message {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    width: 100%; /* Ensure message takes full width */
+}
+.error {
+    color: #d93025;
+}
+.success {
+    color: #1e8e3e;
+}
+
+/* Link to login page */
+.login-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+.login-link a {
+    color: #007bff;
+    text-decoration: none;
+}
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* --- Restaurant Grid Styles --- */
+.restaurants {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 0 3%;
+}
+
+.restaurant-card {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.restaurant-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.restaurant-info {
+    padding: 16px;
+}
+
+.restaurant-info h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.restaurant-cuisine {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.restaurant-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.restaurant-rating {
+    color: #4a4a4a;
+}
+
+.restaurant-time {
+    background-color: #f5f5f5;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #555;
+}
+
+/* --- Responsive Design for Smaller Screens --- */
+
+@media (max-width: 960px) {
+    .restaurants {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .header {
+        flex-wrap: wrap; /* Allow header items to wrap */
+        justify-content: space-between;
+        padding: 2% 5%;
+    }
+    .inputel {
+        width: 100%; /* Make search full width */
+        margin-top: 1rem;
+        order: 5; /* Move search bar to bottom */
+    }
+    .logo, .location, .login, #logout-button, .cart {
+        margin-bottom: 1rem; /* Add spacing when wrapped */
+    }
+    .forms {
+        width: 80%;
+    }
+    .form-container {
+        width: 80%;
+    }
+}
+
+@media (max-width: 600px) {
+    .restaurants {
+        grid-template-columns: 1fr;
+    }
+    .content1 {
+        flex-direction: column; /* Stack hero content */
+        align-items: center;
+        text-align: center;
+    }
+    .content1img img {
+        width: 90%;
+        max-width: 400px;
+    }
+    .info {
+        padding-top: 5%;
+        font-size: 150%;
+    }
+    .Filter {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .Filter button {
+        min-width: 30%;
+        margin: 5px;
+    }
+    footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    footer div {
+        margin-bottom: 1rem;
+    }
+    .forms {
+        width: 90%;
+    }
+    .forms .extra_links {
+        flex-direction: column;
+        align-items: center;
+    }
+    .form-container {
+        width: 90%;
+    }
+
+}
+.cart {
+    margin-top: 0; /* Align with other items if using align-items in header */
+    font-size: 120%;
+    cursor: pointer;
+    color: black; /* Match .login style */
+    text-decoration: none; /* Match .login style */
+}

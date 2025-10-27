@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Restaurant</title>
+    <link rel="stylesheet" href="style.css"> <style>
+        /* Basic styling for the form */
+        .add-restaurant-form {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .add-restaurant-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .add-restaurant-form input {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .add-restaurant-form button {
+            padding: 0.75rem 1.5rem;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .add-restaurant-form .message {
+            margin-top: 1rem;
+            font-weight: bold;
+        }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <div class="add-restaurant-form">
+        <h2>Add New Restaurant</h2>
+        <form id="addRestaurantForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="cuisine">Cuisine:</label>
+            <input type="text" id="cuisine" name="cuisine" placeholder="e.g., Pizza, Italian" required>
+
+            <label for="rating">Rating:</label>
+            <input type="text" id="rating" name="rating" placeholder="e.g., ⭐ 4.5" required>
+
+            <label for="deliveryTime">Delivery Time:</label>
+            <input type="text" id="deliveryTime" name="deliveryTime" placeholder="e.g., 30-40 min" required>
+
+            <label for="imageUrl">Image URL:</label>
+            <input type="text" id="imageUrl" name="imageUrl" placeholder="https://..." required>
+
+            <label for="category">Category:</label>
+            <input type="text" id="category" name="category" placeholder="e.g., Pizza, Burgers" required>
+
+            <button type="submit">Add Restaurant</button>
+            <p id="formMessage" class="message"></p>
+        </form>
+    </div>
+
+    <script src="index.js"></script> </body>
+</html>

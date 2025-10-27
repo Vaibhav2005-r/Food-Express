@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Order History</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=BBH+Sans+Bartle&family=Bitcount+Grid+Single:wght@100..900&family=Happy+Monkey&family=Michroma&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+    <style>
+        .orders-container { max-width: 900px; margin: 2rem auto; padding: 1rem; }
+        .order-card { background-color: #fff; border: 1px solid #e0e0e0; border-radius: 8px; margin-bottom: 1.5rem; padding: 1.5rem; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .order-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #eee; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        .order-header h3 { margin: 0; font-size: 1.2em; }
+        .order-header span { font-size: 0.9em; color: #666; }
+        .order-item { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.95em; }
+        .order-item .item-details { color: #555; }
+        .order-item .item-price { font-weight: bold; }
+        .order-total { text-align: right; margin-top: 1rem; font-weight: bold; font-size: 1.1em; border-top: 1px solid #eee; padding-top: 0.5rem; }
+        #loading-message, #error-message, #no-orders-message { text-align: center; margin-top: 2rem; color: #888; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a class="logo" href="index.html">FoodExpress</a>
+        <p class="location" id="location">Deliver to: <span id="current-location-text">Set Location</span></p>
+        <input class="inputel" placeholder="Search for Restaurent or Dishes.....">
+        <a class="login" id="login-trigger" href="login.html">Login</a>
+        <a id="logout-button" class="login" style="display: none;" href="#" onclick="logoutUser(); return false;">Logout</a>
+        <a href="cart.html" class="cart">Cart (<span id="cart-count">0</span>)</a>
+    </div>
+
+    <div class="orders-container">
+        <h1>Your Order History</h1>
+        <div id="orders-list">
+            <p id="loading-message">Loading your orders...</p>
+            <p id="error-message" style="display: none; color: red;">Could not load orders. Please try again later.</p>
+            <p id="no-orders-message" style="display: none;">You haven't placed any orders yet.</p>
+            </div>
+    </div>
+
+    <div class="footer">
+         <footer>
+                <div class="finfo">
+                    <p class="flogo">Food Express</p>
+                    <p>Delivering happiness, one meal at a time.<br> Fast, fresh, and delicious food to your <br>doorstep.</p>
+                </div>
+                <div class="flinks">
+                    <p class="fheader">Quick Links</p>
+                    <p>About Us</p>
+                    <p>Restaurents</p>
+                    <p>Becaome a Partener</p>
+                    <p>Carrers</p>
+                </div>
+                <div class="fsupport">
+                    <p class="fsheader">Support</p>
+                    <p>Help Center</p>
+                    <p>Terms of Services</p>
+                    <p>Privacy & Policy</p>
+                    <p>Contact Us</p>
+                </div>
+                <div class="fcontact">
+                    <p class="fcheader">Contact</p>
+                    <p>1234567890</p>
+                    <p>support@FoodExpress.com</p>
+                    <p>7 Lok-Kalyan Marg, New Delhi</p>
+                </div>
+            </footer>
+
+    </div>
+
+    <script src="index.js"></script> <script src="orders.js"></script> </body>
+</html>
